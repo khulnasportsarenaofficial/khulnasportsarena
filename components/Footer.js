@@ -86,7 +86,7 @@ const Footer = () => {
                                 <Link href='mailto: khulnasportsarenaofficial@gmail.com'><span className='footer__content-text'>khulnasportsarenaofficial@gmail.com</span></Link>
                             </div>
                             <div className='footer__social-wrap'>
-                                <Link href='https://www.facebook.com/openskysportsIndoor' target='_blank' className='footer__social-item-link'>
+                                <Link href='https://www.facebook.com/profile.php?id=61595241367096' target='_blank' className='footer__social-item-link'>
                                     <span className='visually-hidden'>facebook</span>
                                     <svg className='footer__social-item' width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
                                         <path d="M20 10C20 4.48 15.52 0 10 0C4.48 0 0 4.48 0 10C0 14.84 3.44 18.87 8 19.8V13H6V10H8V7.5C8 5.57 9.57 4 11.5 4H14V7H12C11.45 7 11 7.45 11 8V10H14V13H11V19.95C16.05 19.45 20 15.19 20 10Z" fill="#ffffff" />
