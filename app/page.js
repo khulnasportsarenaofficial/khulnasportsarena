@@ -1,26 +1,20 @@
-import React from 'react'
-// import Image from 'next/image'
-// import DarkLogo from '@/public/images/darklogo.png'
-import Link from 'next/link'
-import Hero from '@/components/Hero'
-import Turfs from '@/components/Turfs'
-import Map from '@/components/Map'
-import Gallery from '@/components/Gallery'
-import Facilites from '@/components/Facilites'
+import React from "react";
+import Hero from "@/components/Hero";
+import Turfs from "@/components/Turfs";
+import WhyPlay from "@/components/WhyPlay";
+import Gallery from "@/components/Gallery";
+import Map from "@/components/Map";
 
-const home = () => {
+const HomePage = () => {
   return (
-    <>
+    <main className="ksa-home">
       <Hero />
       <Turfs />
-      <Facilites />
-      <Map />
+      <WhyPlay />
       <Gallery />
-      <Link href='/booking'>
-        <span className='tertiary-button sticky-button'>Book Now</span>
-      </Link>
-    </>
-  )
-}
+      <Map />
+    </main>
+  );
+};
 
-export default home
+export default HomePage;

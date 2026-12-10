@@ -1,6 +1,92 @@
 .contact {
-    padding-top: rem(50px);
-    @include mq(large) {
-        padding-top: rem(100px);
+  @include ksa-dark-canvas;
+  min-height: 80vh;
+  padding-bottom: 5rem;
+
+  &__hero {
+    padding: 3.5rem 0 1.5rem;
+  }
+
+  &__heading {
+    @include ksa-section-title(left);
+    margin-bottom: 1.25rem;
+  }
+
+  &__subtitle {
+    margin-top: 0.75rem;
+    font-size: 1rem;
+    color: $ksa-text-secondary;
+    max-width: 600px;
+    line-height: 1.55;
+    margin-bottom: 2.5rem;
+  }
+
+  &__cards {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+
+    @include mq(medium) {
+      grid-template-columns: repeat(3, 1fr);
     }
+  }
+
+  &__card {
+    @include ksa-glass-card;
+    padding: 1.85rem 1.5rem;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.65rem;
+    transition: all 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+
+    &:hover {
+      transform: translateY(-6px);
+      border-color: $ksa-accent;
+    }
+  }
+
+  &__card-icon {
+    width: 56px;
+    height: 56px;
+    border-radius: 14px;
+    background: rgba(59, 221, 34, 0.1);
+    border: 1px solid rgba(59, 221, 34, 0.25);
+    color: $ksa-accent;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 0.35rem;
+  }
+
+  &__card-title {
+    font-size: 1.08rem;
+    font-weight: 700;
+    color: #ffffff;
+  }
+
+  &__card-text,
+  &__card-link {
+    font-size: 0.92rem;
+    color: $ksa-text-secondary;
+    line-height: 1.5;
+    word-break: break-word;
+  }
+
+  &__card-link:hover {
+    color: $ksa-accent;
+  }
+
+  &__cta-wrap {
+    display: flex;
+    justify-content: center;
+    padding-bottom: 1rem;
+  }
+
+  &__cta {
+    @include ksa-btn-primary;
+    border-radius: 999px;
+    padding: 13px 32px;
+  }
 }

@@ -1,127 +1,170 @@
 .signin {
-    position: relative;
-    padding: rem(50px) 0;
+  @include ksa-dark-canvas;
+  position: relative;
+  min-height: calc(100vh - 96px);
+  display: flex;
+  align-items: center;
+  padding: 3.5rem 0;
+
+  &__content {
+    max-width: 980px;
+    margin: 0 auto;
+    @include ksa-glass-card;
+    overflow: hidden;
+    display: grid;
+    grid-template-columns: 1fr;
+
     @include mq(large) {
-        min-height: 86vh;
-        padding: 0;
+      grid-template-columns: 1fr 1.05fr;
     }
+  }
 
-    &__content {
-        @include mq(large) {
-            min-height: 86vh;
-            display: flex;
-            align-items: center;
-        }
-    }
+  &__image-wrap {
+    display: none;
+    position: relative;
 
-    &__image-wrap {
-        display: none;
-        @include mq(large) {
-            display: block;
-            width: 49%;
-            position: absolute;
-            left: 0;
-            top: 0;
-            bottom: 0;
+    @include mq(large) {
+      display: block;
+      min-height: 520px;
 
-            &::before {
-                content: '';
-                display: block;
-                width: 100%;
-                height: 100%;
-                background: rgba(0, 0, 0, 0.5);
-                position: absolute;
-                inset: 0;
-            }
-        }
-    }
-
-    &__image {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-    }
-
-    &__form-wrap {
-        @include mq(large) {
-            width: 35%;
-            margin-left: 58%;
-            padding: rem(50px) 0;
-        }
-    }
-
-    &__heading {
-        font-size: rem(25px);
-        font-style: italic;
-        color: #000000;
-        font-weight: $fw-extra-bold;
-        margin-bottom: rem(10px);
-    }
-
-    &__text {
-        font-size: rem($fs-secondary-text--large);
-        color: $fc-primary--dark;
-        margin-bottom: rem(10px);
-    }
-
-    &__form {
-        width: 100%;
-    }
-
-    &__form-label {
-        margin-bottom: rem(10px);
-        display: block;
-        margin-top: rem(20px);
-    }
-
-    &__form-input {
-        display: block;
-        width: 100%;
-        padding: rem(10px) rem(15px);
-        border-radius: rem(5px);
-        border: 1px solid #ccc;
-
-        &--password {
-            padding-right: rem(50px);
-        }
-    }
-
-    &__forgot-pass-text {
-        color: $fc-primary--dark;
-        display: table;
-        margin-left: auto;
-        margin-top: rem(5px);
-    }
-
-    &__button {
-        margin-top: rem(30px);
-        width: 100%;
-    }
-
-    &__acc-text {
-        margin-top: rem(20px);
-        text-align: center;
-    }
-
-    &__link-text {
-        color: $fc-primary--dark;
-    }
-
-    &__form-input-pass-wrap {
-        position: relative;
-    }
-
-    &__form-input-pass-eye {
+      &::before {
+        content: '';
         position: absolute;
-        top: 0;
-        right: 20px;
-        bottom: 0;
-        margin: auto;
-        background: transparent;
-        border: none;
-
-        &:hover {
-            cursor: pointer;
-        }
+        inset: 0;
+        background: linear-gradient(
+          135deg,
+          rgba(0, 8, 20, 0.55) 0%,
+          rgba(59, 221, 34, 0.14) 100%
+        );
+        z-index: 1;
+      }
     }
+  }
+
+  &__image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  &__form-wrap {
+    padding: 2rem 1.5rem;
+
+    @include mq(medium) {
+      padding: 2.75rem 2.5rem;
+    }
+  }
+
+  &__heading {
+    font-size: 1.65rem;
+    font-weight: 800;
+    color: #ffffff;
+    margin-bottom: 0.4rem;
+    line-height: 1.25;
+  }
+
+  &__text {
+    font-size: 0.94rem;
+    color: $ksa-accent;
+    margin-bottom: 1.5rem;
+  }
+
+  &__form {
+    width: 100%;
+  }
+
+  &__form-label {
+    display: block;
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: #e2e8f0;
+    margin-top: 1.15rem;
+    margin-bottom: 0.45rem;
+  }
+
+  &__form-input {
+    display: block;
+    width: 100%;
+    padding: 0.85rem 1rem;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    color: #ffffff;
+    font-family: $ksa-font;
+    font-size: 0.95rem;
+    transition: border-color 0.25s ease, box-shadow 0.25s ease;
+
+    &::placeholder {
+      color: $ksa-text-muted;
+    }
+
+    &:focus {
+      outline: none;
+      border-color: $ksa-accent;
+      box-shadow: 0 0 0 3px rgba(59, 221, 34, 0.15);
+    }
+
+    &--password {
+      padding-right: 3rem;
+    }
+  }
+
+  &__forgot-pass-text {
+    color: $ksa-text-secondary;
+    font-size: 0.84rem;
+    display: table;
+    margin-left: auto;
+    margin-top: 0.65rem;
+
+    &:hover {
+      color: $ksa-accent;
+    }
+  }
+
+  &__button {
+    @include ksa-btn-primary;
+    margin-top: 1.5rem;
+    width: 100%;
+    padding: 13px 20px;
+    border: none !important;
+  }
+
+  &__acc-text {
+    margin-top: 1.25rem;
+    text-align: center;
+    font-size: 0.9rem;
+    color: $ksa-text-secondary;
+  }
+
+  &__link-text {
+    color: $ksa-accent;
+    font-weight: 600;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+
+  &__form-input-pass-wrap {
+    position: relative;
+  }
+
+  &__form-input-pass-eye {
+    position: absolute;
+    top: 50%;
+    right: 14px;
+    transform: translateY(-50%);
+    background: transparent;
+    border: none;
+    color: $ksa-text-secondary;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+
+    &:hover {
+      color: $ksa-accent;
+    }
+  }
 }

@@ -1,329 +1,1002 @@
+// =============================================================================
+// Khulna Sports Arena — Homepage Styles (Reference Structure + KSA Brand Theme)
+// Strictly scoped to public frontend classes (Admin Dashboard unaffected)
+// =============================================================================
+
+.ksa-home {
+  @include ksa-dark-canvas;
+  min-height: 100vh;
+}
+
+// -----------------------------------------------------------------------------
+// 1. Hero Section
+// -----------------------------------------------------------------------------
 .hero {
-  .swiper {
-    margin-top: rem(30px);
-    border-radius: rem(10px);
+  position: relative;
+  min-height: 480px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  overflow: hidden;
+  padding: 4.5rem 0 3.5rem;
+  font-family: $ksa-font;
+
+  @include mq(large) {
+    min-height: 540px;
+    padding: 5rem 0 4rem;
   }
 
-  &__slider-image-wrap {
-    border-radius: rem(10px);
-    height: rem(160px);
-    @include mq(large) {
-      height: rem(400px);
+  &__slides {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+  }
+
+  &__slide {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity 1.5s ease-in-out;
+
+    &--active {
+      opacity: 1;
     }
   }
 
-  &__slider-item-image {
-    width: 100%;
-    height: 100%;
+  &__slide-img {
     object-fit: cover;
-    border-radius: rem(10px);
+    animation: ksaKenBurns 20s ease-in-out infinite alternate;
+  }
+
+  &__overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: linear-gradient(
+      180deg,
+      rgba(0, 8, 20, 0.72) 0%,
+      rgba(1, 22, 30, 0.78) 65%,
+      rgba(0, 8, 20, 0.94) 100%
+    );
+  }
+
+  &__inner {
+    position: relative;
+    z-index: 3;
+  }
+
+  // Subtle Atmospheric Side Flanks on Wide Desktop
+  &__flanks {
+    display: none;
+
+    @include mq(extra-large) {
+      display: block;
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      overflow: hidden;
+    }
+  }
+
+  &__flank {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 320px;
+    opacity: 0.26;
+    mask-image: linear-gradient(to bottom, transparent 0%, black 22%, black 75%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 22%, black 75%, transparent 100%);
+
+    &--left {
+      left: 0;
+      mask-image: linear-gradient(to right, black 30%, transparent 100%);
+      -webkit-mask-image: linear-gradient(to right, black 30%, transparent 100%);
+    }
+
+    &--right {
+      right: 0;
+      mask-image: linear-gradient(to left, black 30%, transparent 100%);
+      -webkit-mask-image: linear-gradient(to left, black 30%, transparent 100%);
+    }
+  }
+
+  &__flank-img {
+    object-fit: cover;
+    object-position: top center;
+  }
+
+  &__content {
+    max-width: 920px;
+    margin: 0 auto;
+  }
+
+  &__title {
+    font-family: $ksa-font;
+    font-size: 2.1rem;
+    font-weight: 800;
+    line-height: 1.12;
+    letter-spacing: -0.02em;
+    margin-bottom: 1rem;
+    text-shadow: 0 4px 30px rgba(0, 0, 0, 0.6);
+
+    @include mq(medium) {
+      font-size: 3rem;
+    }
+
+    @include mq(large) {
+      font-size: 4rem;
+    }
+  }
+
+  &__title-main {
+    background: linear-gradient(to right, #ffffff 20%, #b8c4d4 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  &__title-accent {
+    color: $ksa-accent;
+    text-shadow: 0 0 28px rgba(59, 221, 34, 0.35);
+  }
+
+  &__lead {
+    font-size: 1rem;
+    font-weight: 400;
+    color: rgba(255, 255, 255, 0.9);
+    line-height: 1.55;
+    max-width: 660px;
+    margin: 0 auto 2.25rem;
+
+    @include mq(large) {
+      font-size: 1.2rem;
+    }
+  }
+
+  // Airbnb-Style Floating Glassmorphic Quick Search Bar (Fixed Khulna + Date Only)
+  &__search-bar {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 1rem;
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 1rem 1.25rem;
+    border-radius: 22px;
+    background: rgba(255, 255, 255, 0.07);
+    backdrop-filter: blur(22px);
+    -webkit-backdrop-filter: blur(22px);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+
+    @include mq(medium) {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      border-radius: 999px;
+      padding: 10px 14px 10px 26px;
+      gap: 1.25rem;
+    }
+  }
+
+  &__search-field {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: left;
+    gap: 4px;
+    flex: 1;
+
+    &--static {
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+
+      @include mq(medium) {
+        flex: 0.75;
+        padding-bottom: 0;
+        padding-right: 1.25rem;
+        border-bottom: none;
+        border-right: 1px solid rgba(255, 255, 255, 0.12);
+      }
+    }
+
+    &--date {
+      @include mq(medium) {
+        flex: 1.15;
+      }
+    }
+  }
+
+  &__search-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: $ksa-accent;
+  }
+
+  &__search-static-value {
+    font-size: 1rem;
+    font-weight: 600;
+    color: #ffffff;
+    letter-spacing: 0.04em;
+    user-select: none;
+  }
+
+  &__date-input {
+    width: 100%;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: #ffffff;
+    font-family: $ksa-font;
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    color-scheme: dark;
+
+    &::-webkit-calendar-picker-indicator {
+      filter: brightness(0) invert(1);
+      cursor: pointer;
+      opacity: 0.85;
+      transition: opacity 0.2s ease;
+
+      &:hover {
+        opacity: 1;
+      }
+    }
+  }
+
+  &__search-btn {
+    @include ksa-btn-primary;
+    border-radius: 999px;
+    padding: 13px 28px;
+    font-size: 0.95rem;
+    flex-shrink: 0;
+  }
+
+  // Hero Football Legends Showcase Strip (Messi, Ronaldo, Mbappe, Haaland)
+  &__players-wrap {
+    margin-top: 2.5rem;
+    max-width: 840px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  &__players-eyebrow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.9rem;
+    margin-bottom: 1.1rem;
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    color: rgba(255, 255, 255, 0.78);
+    text-transform: uppercase;
+  }
+
+  &__players-line {
+    width: 42px;
+    height: 1px;
+    background: linear-gradient(to right, transparent, rgba(59, 221, 34, 0.65), transparent);
+  }
+
+  &__players-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.85rem;
+
+    @include mq(medium) {
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.1rem;
+    }
+  }
+
+  &__player-card {
+    position: relative;
+    aspect-ratio: 3 / 3.5;
+    border-radius: 14px;
+    overflow: hidden;
+    border: 1px solid rgba(59, 221, 34, 0.28);
+    background: rgba(0, 8, 20, 0.85);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.48);
+    transition: transform 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275),
+      border-color 0.3s ease,
+      box-shadow 0.35s ease;
+
+    &:hover {
+      transform: translateY(-7px) scale(1.02);
+      border-color: $ksa-accent;
+      box-shadow: 0 16px 34px rgba(59, 221, 34, 0.25);
+
+      .hero__player-img {
+        transform: scale(1.07);
+      }
+    }
+  }
+
+  &__player-img {
+    object-fit: cover;
+    object-position: top center;
+    transition: transform 0.45s ease;
+  }
+
+  &__player-fade {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      180deg,
+      rgba(0, 8, 20, 0.02) 45%,
+      rgba(0, 8, 20, 0.88) 100%
+    );
+    pointer-events: none;
+  }
+
+  &__player-info {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: 0.7rem 0.65rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    text-align: center;
+    z-index: 2;
+  }
+
+  &__player-tag {
+    font-size: 0.64rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: $ksa-accent;
+  }
+
+  &__player-name {
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: #ffffff;
+    line-height: 1.2;
   }
 }
 
-.swiper-button-prev,
-.swiper-button-next {
-  width: rem(25px) !important;
-  height: rem(25px) !important;
-  color: $fc-primary--dark !important;
-  @include mq(large) {
-    width: rem(30px) !important;
-    height: rem(30px) !important;
+@keyframes ksaKenBurns {
+  0% {
+    transform: scale(1);
+  }
+  100% {
+    transform: scale(1.1);
   }
 }
 
-// Our Turf Section
+// -----------------------------------------------------------------------------
+// 2. Stats Banner
+// -----------------------------------------------------------------------------
+.stats-banner {
+  background: linear-gradient(
+    180deg,
+    rgba(1, 22, 30, 0.92) 0%,
+    rgba(0, 8, 20, 0.98) 100%
+  );
+  border-top: 1px solid rgba(59, 221, 34, 0.12);
+  border-bottom: 1px solid rgba(59, 221, 34, 0.14);
+  padding: 2.75rem 0;
+  font-family: $ksa-font;
+
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem 1.25rem;
+    text-align: center;
+
+    @include mq(large) {
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2rem;
+    }
+  }
+
+  &__item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.55rem;
+  }
+
+  &__value {
+    font-size: 2rem;
+    font-weight: 800;
+    line-height: 1.05;
+    color: $ksa-accent;
+    letter-spacing: -0.02em;
+    text-shadow: 0 0 22px rgba(59, 221, 34, 0.25);
+
+    @include mq(large) {
+      font-size: 2.75rem;
+    }
+
+    &--rating {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+  }
+
+  &__label {
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: $ksa-text-secondary;
+  }
+}
+
+// -----------------------------------------------------------------------------
+// 3. Our Turf Venue (Single Khulna Flagship Card + Rates Modal)
+// -----------------------------------------------------------------------------
 .our-turfs {
-  padding: rem(50px) 0 rem(20px);
+  padding: 4.5rem 0;
+  font-family: $ksa-font;
+
   @include mq(large) {
-    padding: rem(100px) 0;
+    padding: 5.5rem 0;
+  }
+
+  &__header {
+    text-align: center;
+    max-width: 660px;
+    margin: 0 auto 3rem;
+  }
+
+  &__heading {
+    @include ksa-section-title(center);
   }
 
   &__text {
-    text-align: center;
-    margin-top: rem(10px);
-    font-size: rem(16px);
-    line-height: 1.3;
-    color: #000000;
-    @include mq(large) {
-      font-size: rem(18px);
-      width: 40%;
-      margin: rem(10px) auto 0;
+    margin-top: 1rem;
+    font-size: 1rem;
+    line-height: 1.6;
+    color: $ksa-text-secondary;
+  }
+
+  &__single-wrap {
+    max-width: 660px;
+    margin: 0 auto;
+  }
+}
+
+.venue-card {
+  @include ksa-glass-card;
+  overflow: hidden;
+  transition: transform 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275),
+    border-color 0.3s ease,
+    box-shadow 0.35s ease;
+
+  &:hover {
+    transform: translateY(-6px);
+    border-color: rgba(59, 221, 34, 0.5);
+    box-shadow: 0 18px 44px rgba(59, 221, 34, 0.14);
+
+    .venue-card__image {
+      transform: scale(1.04);
     }
   }
 
-  &__content {
-    margin-top: rem(30px);
-    @include mq(large) {
-      margin-top: rem(50px);
-    }
-
-    @include mq(large) {
-      display: flex;
-      justify-content: center;
-      gap: rem(30px);
-    }
-  }
-
-  &__wrapper {
-    flex-basis: 50%;
-  }
-
-  &__turf-wrap {
-    margin-bottom: rem(30px);
-    transition: 0.4s;
-    @include mq(large) {
-      margin-bottom: 0;
-
-      &:hover {
-        cursor: pointer;
-        .our-turfs__turf-image-wrap {
-          transform: translateY(-20px);
-        }
-      }
-    }    
-  }
-
-  &__turf-image-wrap {
-    transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-    height: rem(400px);
-    width: 100%;
+  &__media {
     position: relative;
-    @include mq(large) {
-      height: rem(600px);
-    }
+    height: 240px;
+    overflow: hidden;
 
-    &::before {
-      content: '';
-      width: 100%;
-      height: 100%;
-      background: rgba(0, 0, 0, 0.5);
-      position: absolute;
-      inset: 0;
-      border-radius: rem(10px);
+    @include mq(medium) {
+      height: 290px;
     }
   }
 
-  &__image-title {
-    position: absolute;
-    font-size: rem(30px);
-    font-weight: $fw-extra-bold;
-    text-transform: uppercase;
-    font-style: italic;
-    color: transparent;
-    top: 50%;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    margin: auto;
-    transform: translateY(-20px);
-    text-align: center;
-    -webkit-background-clip: text;
-    -webkit-text-stroke: 1px #fff;
-    opacity: 0.5;
-    @include mq(large) {
-      font-size: rem(40px);
-    }
-  }
-
-  &__turf-image {
+  &__image {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    border-radius: rem(10px);
+    transition: transform 0.5s ease;
   }
 
-  &__turf-name {
-    font-size: rem(25px);
-    font-weight: $fw-extra-bold;
-    font-style: italic;
-    margin-top: rem(10px);
-    color: #000000;
+  &__badge {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: $ksa-gradient-main;
+    color: #000814;
+    font-size: 0.75rem;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    box-shadow: 0 4px 16px rgba(59, 221, 34, 0.45);
   }
 
-  &__turf-text {
-    margin-top: rem(5px);
-    font-size: rem(16px);
-    color: $fc-primary--dark;
+  &__body {
+    padding: 1.5rem;
+
+    @include mq(medium) {
+      padding: 1.75rem 2rem 2rem;
+    }
+  }
+
+  &__title {
+    font-size: 1.4rem;
+    font-weight: 800;
+    color: #ffffff;
+    letter-spacing: 0.02em;
+    margin-bottom: 0.9rem;
+  }
+
+  &__meta {
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+  }
+
+  &__meta-row {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 0.94rem;
+    color: $ksa-text-secondary;
+  }
+
+  &__meta-icon {
+    color: $ksa-accent;
+    flex-shrink: 0;
+  }
+
+  &__meta-link {
+    color: $ksa-text-secondary;
+    transition: color 0.2s ease;
+
+    &:hover {
+      color: $ksa-accent;
+    }
+  }
+
+  &__divider {
+    height: 1px;
+    background: rgba(255, 255, 255, 0.09);
+    margin: 1.15rem 0;
+  }
+
+  &__formats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.9rem 1.25rem;
+    margin-bottom: 1.4rem;
+  }
+
+  &__format-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.88rem;
+    color: $ksa-text-secondary;
+  }
+
+  &__actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.85rem;
+  }
+
+  &__btn-primary {
+    @include ksa-btn-primary;
+    width: 100%;
+    padding: 12px 18px;
+  }
+
+  &__btn-secondary {
+    @include ksa-btn-secondary;
+    width: 100%;
+    padding: 12px 18px;
   }
 }
 
-// Facilities Section
-.our-facilities {
-  padding-bottom: rem(30px);
-  @include mq(large) {
-    padding-bottom: rem(100px);
+// Live Pricing Modal
+.rates-modal {
+  &__backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    background: rgba(0, 8, 20, 0.82);
+    backdrop-filter: blur(8px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
   }
 
-  &__content {
-    margin-top: rem(30px);
-    @include mq(large) {
-      margin-top: rem(50px);
-      display: flex;
-      justify-content: center;
-      gap: rem(30px);
+  &__card {
+    @include ksa-glass-card;
+    width: 100%;
+    max-width: 680px;
+    max-height: 88vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border-color: rgba(59, 221, 34, 0.32);
+  }
+
+  &__header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1.35rem 1.5rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  &__title {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #ffffff;
+  }
+
+  &__subtitle {
+    font-size: 0.86rem;
+    color: $ksa-text-secondary;
+    margin-top: 0.25rem;
+  }
+
+  &__close {
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    color: #ffffff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+
+    &:hover {
+      border-color: $ksa-accent;
+      color: $ksa-accent;
     }
   }
 
-  &__column {
-    box-shadow: 0 0 5px rgba(0, 0, 0, 0.4);
-    border-radius: rem(10px);
-    padding: rem(20px);
-    margin-bottom: rem(20px);
-    @include mq(large) {
-      padding: rem(50px);
-      margin-bottom: 0;
+  &__tabs {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.65rem;
+    padding: 1rem 1.5rem 0.5rem;
+  }
+
+  &__tab {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    padding: 0.65rem 0.5rem;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: $ksa-text-secondary;
+    font-family: $ksa-font;
+    font-weight: 600;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+
+    small {
+      font-size: 0.72rem;
+      font-weight: 400;
+      opacity: 0.8;
+    }
+
+    &:hover {
+      border-color: rgba(59, 221, 34, 0.4);
+      color: #ffffff;
+    }
+
+    &--active {
+      background: rgba(59, 221, 34, 0.14);
+      border-color: $ksa-accent;
+      color: $ksa-accent;
     }
   }
 
-  &__list-heading {
+  &__table-wrap {
+    overflow-y: auto;
+    padding: 0.75rem 1.5rem 1rem;
+    flex: 1;
+  }
+
+  &__loading {
     text-align: center;
-    font-size: rem(25px);
-    font-style: italic;
-    font-weight: $fw-extra-bold;
+    padding: 2rem;
+    color: $ksa-text-secondary;
   }
 
-  &__list-wrap {
-    margin: rem(20px) 0;
-    @include mq(large) {
-      margin: rem(30px) 0;
-    }
-  }
+  &__table {
+    width: 100%;
+    border-collapse: collapse;
 
-  &__list-item {
-    font-size: rem(18px);
-    margin-bottom: rem(10px);
-    margin-left: rem(20px);
-    list-style: none;
-    position: relative;
-    @include mq(large) {
-      margin-left: rem(40px);
+    th,
+    td {
+      text-align: left;
+      padding: 0.75rem 0.65rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+      font-size: 0.9rem;
     }
 
-    &::before {
-      content: '';
-      display: block;
-      width: rem(15px);
-      height: rem(15px);
-      border-radius: 50%;
-      background: #000000;
-      position: absolute;
-      top: rem(2px);
-      left: rem(-30px);
+    th {
+      color: $ksa-accent;
+      font-weight: 600;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      background: rgba(0, 8, 20, 0.5);
     }
 
-    &--green {
-      &::before {
-        content: '';
-        display: block;
-        width: rem(15px);
-        height: rem(15px);
-        border-radius: 50%;
-        background: $fc-primary--dark;
-      }
-    }
-
-    &--red {
-      color: #ccc;
-      &::before {
-        content: '';
-        display: block;
-        width: rem(15px);
-        height: rem(15px);
-        border-radius: 50%;
-        background: #c41d25;
-      }
+    td {
+      color: #e2e8f0;
     }
   }
 
-  &__button {
-    display: table;
-    margin: auto;
+  &__slot-cell {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+  }
+
+  &__price {
+    font-weight: 700;
+    color: $ksa-accent !important;
+  }
+
+  &__footer {
+    padding: 1rem 1.5rem 1.35rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
   }
 }
 
-// Map Section
-.map {
-  padding-bottom: rem(30px);
+// -----------------------------------------------------------------------------
+// 4. Why Play at Khulna Sports Arena (4-Column Glassmorphic Highlights)
+// -----------------------------------------------------------------------------
+.why-play {
+  padding: 2.5rem 0 4.5rem;
+  font-family: $ksa-font;
+
   @include mq(large) {
-    padding-bottom: rem(100px);
+    padding: 3rem 0 5.5rem;
   }
 
-  &__content {
-    margin-top: rem(30px);
-    @include mq(large) {
-      display: flex;
-      justify-content: space-between;
-      gap: rem(30px);
-      margin-top: rem(50px);
+  &__header {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1.25rem;
+    margin-bottom: 2.75rem;
+
+    @include mq(medium) {
+      flex-direction: row;
+      align-items: flex-end;
     }
   }
 
-  &__skyturf {
-    width: 100%;
+  &__heading {
+    @include ksa-section-title(left);
+    margin-bottom: 0.75rem;
   }
 
-  &__timeupturf {
-    width: 100%;
-  }
+  &__all-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: $ksa-accent;
+    transition: transform 0.25s ease, opacity 0.25s ease;
 
-  &__map {
-    height: 100%;
-    aspect-ratio: 16 / 9;
-    border-radius: rem(10px);
-    box-shadow: 0 0 5px rgba(0, 0, 0, 0.4);
-    width: 100%;
-    @include mq(large) {
-      width: 100%;
-      height: rem(500px);
-      margin-bottom: 0;
+    &:hover {
+      transform: translateX(4px);
     }
   }
 
-  &__timeupturf {
-    margin-top: rem(20px);
+  &__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+
+    @include mq(small) {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
     @include mq(large) {
-      margin-top: 0;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.75rem;
     }
   }
 }
 
-// Gallery Section
+.highlight-card {
+  @include ksa-glass-card;
+  padding: 2rem 1.5rem;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+
+  &:hover {
+    transform: translateY(-10px) scale(1.02);
+    border-color: $ksa-accent;
+    box-shadow: 0 16px 40px rgba(59, 221, 34, 0.18);
+  }
+
+  &__icon-wrap {
+    width: 66px;
+    height: 66px;
+    border-radius: 16px;
+    background: rgba(59, 221, 34, 0.1);
+    border: 1px solid rgba(59, 221, 34, 0.24);
+    color: $ksa-accent;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1.25rem;
+  }
+
+  &__title {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 0.6rem;
+  }
+
+  &__desc {
+    font-size: 0.9rem;
+    line-height: 1.55;
+    color: $ksa-text-secondary;
+  }
+}
+
+// -----------------------------------------------------------------------------
+// 5. Arena Gallery Section
+// -----------------------------------------------------------------------------
 .gallery {
-  padding-bottom: rem(30px);
+  padding: 2rem 0 4.5rem;
+  font-family: $ksa-font;
+
   @include mq(large) {
-    padding-bottom: rem(100px);
+    padding: 2.5rem 0 5.5rem;
+  }
+
+  &__header {
+    text-align: center;
+    max-width: 620px;
+    margin: 0 auto 2.5rem;
+  }
+
+  &__heading {
+    @include ksa-section-title(center);
+  }
+
+  &__subtitle {
+    margin-top: 1rem;
+    font-size: 0.98rem;
+    color: $ksa-text-secondary;
+    line-height: 1.5;
   }
 
   &__content {
-    margin-top: rem(30px);
-    @include mq(large) {
-      margin-top: rem(50px);
-    }
+    margin-top: 1.5rem;
   }
 
   &__slider-image-wrap {
+    position: relative;
     width: 100%;
-    height: rem(100px);
+    height: 180px;
+    border-radius: 14px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    transition: border-color 0.3s ease, transform 0.3s ease;
+
     @include mq(large) {
-      height: rem(150px);
+      height: 210px;
+    }
+
+    &:hover {
+      border-color: rgba(59, 221, 34, 0.55);
+
+      .gallery__slider-item-image {
+        transform: scale(1.06);
+      }
     }
   }
 
   &__slider-item-image {
     width: 100%;
     height: 100%;
-    border-radius: rem(10px);
     object-fit: cover;
+    transition: transform 0.45s ease;
   }
 
   &__button-wrap {
-    margin-top: rem(30px);
+    margin-top: 2.25rem;
     display: flex;
     justify-content: center;
-    @include mq(large) {
-      margin-top: rem(50px);
-    }
+  }
+
+  &__cta {
+    @include ksa-btn-secondary;
+    border-radius: 999px;
+    padding: 12px 28px;
   }
 }
 
-//updated
+// -----------------------------------------------------------------------------
+// 6. Find Us on Google Maps (Single Khulna Badge + Framed Map)
+// -----------------------------------------------------------------------------
+.map {
+  padding: 2rem 0 5rem;
+  font-family: $ksa-font;
+
+  @include mq(large) {
+    padding: 2.5rem 0 6rem;
+  }
+
+  &__header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    margin-bottom: 2.25rem;
+  }
+
+  &__heading {
+    @include ksa-section-title(center);
+  }
+
+  &__branch-badge {
+    margin-top: 1.35rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 24px;
+    border-radius: 999px;
+    background: $ksa-gradient-main;
+    color: #000814;
+    font-size: 0.92rem;
+    font-weight: 700;
+    box-shadow: 0 6px 24px rgba(59, 221, 34, 0.35);
+  }
+
+  &__frame-card {
+    @include ksa-glass-card;
+    overflow: hidden;
+    padding: 0;
+    height: 360px;
+
+    @include mq(large) {
+      height: 450px;
+    }
+  }
+
+  &__map {
+    width: 100%;
+    height: 100%;
+    display: block;
+    border: 0;
+  }
+}
