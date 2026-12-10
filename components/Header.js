@@ -1,165 +1,136 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
+import React, { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import mainLogo from "@/public/images/main-logo.png";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { usePathname } from "next/navigation";
 import { useSession } from "next-auth/react";
+import { Menu as MenuIcon, X, User } from "lucide-react";
+import mainLogo from "@/public/images/main-logo.png";
 
-import MobileMenuBarIcon from "@/public/images/menu-bar-mobile.png";
-import MobileMenuBarCross from "@/public/images/close-menu.png";
-
-import Menu from "./api/menuApi";
-import HeaderNav from "./HeaderNav";
-
-gsap.registerPlugin(ScrollTrigger);
+const NAV_LINKS = [
+  { label: "Home", href: "/" },
+  { label: "Book Now", href: "/booking" },
+  { label: "Facilities", href: "/facilities" },
+  { label: "Gallery", href: "/gallery" },
+  { label: "About Us", href: "/aboutus" },
+  { label: "Contact", href: "/contactus" },
+];
 
 const Header = () => {
   const { data: session } = useSession();
-
+  const pathname = usePathname();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const toggleMenu = () => setIsMenuOpen(!isMenuOpen);
 
-  const headerRef = useRef(null);
-  const [menuData] = useState(Menu);
-
-  useEffect(() => {
-    const header = headerRef.current;
-
-    if (window.innerWidth >= 1024) {
-      ScrollTrigger.create({
-        trigger: document.documentElement,
-        start: "150px top",
-        toggleClass: { targets: header, className: "scrolled" },
-        onEnter: () => {
-          gsap.to(header, {
-            y: 0,
-            duration: 0.8,
-            ease: "power3.in",
-            onStart: () => {
-              header.style.position = "sticky";
-              header.style.top = "0";
-              header.style.left = "0";
-              header.style.width = "100%";
-              header.style.zIndex = "999";
-              header.style.transition = "transform 0.8s ease";
-            },
-          });
-        },
-      });
-    }
-  }, []);
+  const toggleMenu = () => setIsMenuOpen((prev) => !prev);
+  const closeMenu = () => setIsMenuOpen(false);
 
   return (
-    <header ref={headerRef} className="header">
-      <div className="container">
+    <header className="header">
+      <div className="ksa-container">
         <div className="header__content">
           <div className="header__logo-wrap">
-            <Link href="/">
+            <Link href="/" onClick={closeMenu} className="header__logo-link">
               <Image
                 src={mainLogo}
                 alt="Khulna Sports Arena Logo"
-                width={1000}
+                width={140}
+                height={140}
+                priority
                 className="header__logo"
               />
             </Link>
           </div>
 
-
-          <nav className="header__nav-wrap header__nav-wrap--desktop">
-            <HeaderNav menuDataAtt={menuData} />
+          <nav className="header__nav-wrap header__nav-wrap--desktop" aria-label="Main Navigation">
+            {NAV_LINKS.map((item) => {
+              const isActive = pathname === item.href;
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className={`header__nav-item ${isActive ? "header__nav-item--active" : ""}`}
+                >
+                  {item.label}
+                </Link>
+              );
+            })}
 
             {session?.user ? (
-              <Link href={'/dashboard'} className="header__user-name">
-                {session.user.name}
+              <Link
+                href="/dashboard"
+                className={`header__user-pill ${pathname === "/dashboard" ? "header__user-pill--active" : ""}`}
+              >
+                <User size={15} />
+                <span>{session.user.name}</span>
               </Link>
             ) : (
-              <Link href="/signin">
-                <span className="primary-button">Sign In</span>
-              </Link>
+              <>
+                <Link
+                  href="/signin"
+                  className={`header__nav-item ${pathname === "/signin" ? "header__nav-item--active" : ""}`}
+                >
+                  Login
+                </Link>
+                <Link
+                  href="/signup"
+                  className={`header__nav-item header__nav-item--accent ${pathname === "/signup" ? "header__nav-item--active" : ""}`}
+                >
+                  Sign Up
+                </Link>
+              </>
             )}
-
-            <Link href="/booking">
-              <span className="primary-button">Book Now</span>
-            </Link>
           </nav>
 
-
-          <div className="header__mobile-menu" onClick={toggleMenu}>
-            <Image
-              className="header__mobile-menu-bar"
-              src={MobileMenuBarIcon}
-              alt="mobile nav bar icon"
-            />
-          </div>
-
-
-          {isMenuOpen && (
-            <div className="header__mobile">
-              <div className="header__mobile-header">
-                <div className="header__logo-wrap">
-                  <Link href="/" onClick={toggleMenu}>
-                    <Image
-                      src={mainLogo}
-                      alt="Khulna Sports Arena Logo"
-                      width={2000}
-                      className="header__logo"
-                    />
-                  </Link>
-                </div>
-
-                <div
-                  className="header__mobile-menu-cross-wrap"
-                  onClick={toggleMenu}
-                >
-                  <Image
-                    className="header__mobile-menu-cross"
-                    src={MobileMenuBarCross}
-                    alt="close menu"
-                  />
-                </div>
-              </div>
-
-              <nav className="header__nav-wrap header__nav-wrap--mobile">
-                <Link href="/" onClick={toggleMenu}>
-                  <span className="header__nav-item">Home</span>
-                </Link>
-                <Link href="/aboutus" onClick={toggleMenu}>
-                  <span className="header__nav-item">About Us</span>
-                </Link>
-                <Link href="/facilities" onClick={toggleMenu}>
-                  <span className="header__nav-item">Facilities</span>
-                </Link>
-                <Link href="/gallery" onClick={toggleMenu}>
-                  <span className="header__nav-item">Gallery</span>
-                </Link>
-                <Link href="/contactus" onClick={toggleMenu}>
-                  <span className="header__nav-item">Contact Us</span>
-                </Link>
-
-                {session?.user ? (
-                  <Link href="/dashboard" onClick={toggleMenu}>
-                    <span className="header__nav-item header__user-name">
-                      {session.user.name}
-                    </span>
-                  </Link>
-                ) : (
-                  <Link href="/signin" onClick={toggleMenu}>
-                    <span className="primary-button header__nav-item-button--mobile">
-                      Sign In
-                    </span>
-                  </Link>
-                )}
-                <Link href="/booking" onClick={toggleMenu}>
-                  <span className="header__nav-item">Book Now</span>
-                </Link>
-              </nav>
-            </div>
-          )}
+          <button
+            type="button"
+            className="header__mobile-toggle"
+            onClick={toggleMenu}
+            aria-label={isMenuOpen ? "Close navigation menu" : "Open navigation menu"}
+            aria-expanded={isMenuOpen}
+          >
+            {isMenuOpen ? <X size={26} /> : <MenuIcon size={26} />}
+          </button>
         </div>
       </div>
+
+      {isMenuOpen && (
+        <div className="header__mobile-drawer">
+          <nav className="header__mobile-nav" aria-label="Mobile Navigation">
+            {NAV_LINKS.map((item) => {
+              const isActive = pathname === item.href;
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  onClick={closeMenu}
+                  className={`header__mobile-link ${isActive ? "header__mobile-link--active" : ""}`}
+                >
+                  {item.label}
+                </Link>
+              );
+            })}
+
+            <div className="header__mobile-divider" />
+
+            {session?.user ? (
+              <Link href="/dashboard" onClick={closeMenu} className="header__mobile-user-btn">
+                <User size={16} />
+                <span>{session.user.name} (Dashboard)</span>
+              </Link>
+            ) : (
+              <div className="header__mobile-auth">
+                <Link href="/signin" onClick={closeMenu} className="header__mobile-link">
+                  Login
+                </Link>
+                <Link href="/signup" onClick={closeMenu} className="header__mobile-signup-btn">
+                  Sign Up
+                </Link>
+              </div>
+            )}
+          </nav>
+        </div>
+      )}
     </header>
   );
 };

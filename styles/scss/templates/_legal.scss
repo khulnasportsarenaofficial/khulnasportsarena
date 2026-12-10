@@ -1,44 +1,58 @@
 .legal {
-    padding: rem(50px) 0;
-    @include mq(large) {
-        padding: rem(100px) 0;
+  @include ksa-dark-canvas;
+  min-height: 80vh;
+  padding: 3.5rem 0 5.5rem;
+
+  .primary-heading,
+  &__heading {
+    @include ksa-section-title(center);
+    display: table;
+    margin: 0 auto 2rem;
+    color: #ffffff;
+    font-style: normal;
+    text-transform: none;
+  }
+
+  &__content {
+    @include ksa-glass-card;
+    max-width: 960px;
+    margin: 2rem auto 0;
+    padding: 2rem 1.5rem;
+
+    @include mq(medium) {
+      padding: 2.75rem 3rem;
     }
 
-    &__heading {
-        font-size: rem(22px);
-        @include mq(large) {
-            font-size: rem(40px);
-        }
+    h4 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: $ksa-accent;
+      margin-top: 1.5rem;
+      margin-bottom: 0.6rem;
+
+      &:first-child {
+        margin-top: 0;
+      }
     }
 
-    &__content {
-        max-width: rem(1000px);
-        margin: auto;
-        margin-top: rem(40px);
-
-        h4 {
-            font-size: rem(18px);
-            margin-bottom: rem(10px);
-            @include mq(large) {
-                font-size: rem(20px);
-            }
-        }
-
-        p {
-            font-size: rem(16px);
-            margin-bottom: rem(10px);
-            line-height: 1.5;
-        }
-
-        ol,
-        ul {
-            margin-bottom: rem(10px);
-            margin-left: rem(18px);
-        }
-
-        li {
-            margin-bottom: rem(5px);
-            line-height: 1.5;
-        }
+    p {
+      font-size: 0.95rem;
+      color: $ksa-text-secondary;
+      margin-bottom: 0.85rem;
+      line-height: 1.65;
     }
+
+    ol,
+    ul {
+      margin-bottom: 1rem;
+      margin-left: 1.25rem;
+      color: $ksa-text-secondary;
+    }
+
+    li {
+      margin-bottom: 0.45rem;
+      line-height: 1.6;
+      font-size: 0.94rem;
+    }
+  }
 }

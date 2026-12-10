@@ -1,132 +1,178 @@
 .footer {
-    background: $bgc-primary--dark;
-    padding: rem(30px) 0 rem(50px);
+  font-family: $ksa-font;
+  background: linear-gradient(180deg, #01101b 0%, #000814 100%);
+  border-top: 1px solid $ksa-glass-border;
+  color: $ksa-text-secondary;
+  padding: 3.5rem 0 1.5rem;
+
+  &__content {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2.25rem;
+
+    @include mq(medium) {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
     @include mq(large) {
-        padding: rem(70px) 0 rem(30px);
+      grid-template-columns: 1.45fr 1.25fr 0.85fr 0.95fr;
+      gap: 2.5rem;
     }
+  }
 
-    &__content {
-        @include mq(large) {
-            display: flex;
-            justify-content: space-between;
-            gap: rem(50px);
-        }
+  &__brand-header {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    margin-bottom: 1rem;
+  }
+
+  &__logo-link {
+    display: inline-flex;
+    flex-shrink: 0;
+  }
+
+  &__logo {
+    width: 56px;
+    height: auto;
+    object-fit: contain;
+  }
+
+  &__brand-title {
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: #ffffff;
+    letter-spacing: 0.02em;
+  }
+
+  &__description-text {
+    font-size: 0.93rem;
+    color: $ksa-text-secondary;
+    line-height: 1.6;
+    margin-bottom: 1.25rem;
+    max-width: 340px;
+  }
+
+  &__social-wrap {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  &__social-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    color: $ksa-text-secondary;
+    font-size: 0.88rem;
+    font-weight: 500;
+    transition: color 0.25s ease;
+
+    &:hover {
+      color: $ksa-accent;
+
+      .footer__social-icon {
+        background: $ksa-accent;
+        color: #000814;
+      }
     }
+  }
 
-    &__column {
-        margin-top: rem(30px);
-        @include mq(large) {
-            width: 25%;
-            margin-top: 0;
-        }
+  &__social-icon {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.12);
+    color: #ffffff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.25s ease;
+  }
+
+  &__column-heading {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 1.15rem;
+  }
+
+  &__venue-block {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+  }
+
+  &__venue-name {
+    font-size: 0.92rem;
+    font-weight: 700;
+    color: #ffffff;
+    letter-spacing: 0.03em;
+    margin-bottom: 0.15rem;
+  }
+
+  &__contact-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.6rem;
+    font-size: 0.9rem;
+    line-height: 1.45;
+    color: $ksa-text-secondary;
+  }
+
+  &__contact-icon {
+    color: $ksa-accent;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  &__contact-link {
+    color: $ksa-text-secondary;
+    transition: color 0.25s ease;
+    word-break: break-word;
+
+    &:hover {
+      color: $ksa-accent;
     }
+  }
 
-    &__logo-wrap {
-        max-width: rem(100px);
-        width: 100%;
-        @include mq(large) {
-            max-width: rem(100px);
-        }
+  &__nav-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+  }
+
+  &__nav-link {
+    font-size: 0.92rem;
+    color: $ksa-text-secondary;
+    width: fit-content;
+    transition: color 0.25s ease, transform 0.2s ease;
+
+    &:hover {
+      color: $ksa-accent;
+      transform: translateX(3px);
     }
+  }
 
-    &__logo {
-        width: 100%;
-        height: 100%;
+  &__copyright {
+    margin-top: 2.75rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    text-align: center;
+  }
+
+  &__copyright-text {
+    font-size: 0.88rem;
+    color: $ksa-text-muted;
+    line-height: 1.5;
+  }
+
+  &__copyright-link {
+    color: $ksa-accent;
+    font-weight: 500;
+
+    &:hover {
+      text-decoration: underline;
     }
-
-    &__description-wrap {
-        margin-top: rem(30px);
-    }
-    
-    &__description-text {
-        font-size: rem($fs-secondary-text--large);
-        color: $fc-primary--white;
-        line-height: 1.3;
-
-        &--secondary{
-            margin-top: rem(20px);
-        }
-    }
-
-    &__column-heading {
-        font-size: rem($fs-secondary-text--small);
-        color: $fc-primary--white;
-        margin-bottom: rem(30px);
-    }
-
-    &__column-nav-wrap {
-        a {
-            display: table;
-        }
-    }
-
-    &__column-nav-item-link {
-        display: table;
-    }
-
-    &__column-nav-item {
-        color: $fc-primary--white;
-        font-size: rem($fs-secondary-text--large);
-        margin-bottom: rem(20px);
-        display: table;
-
-        &:hover {
-            text-decoration: underline;
-        }
-    }
-
-    &__address-text {
-        color: $fc-primary--white;
-        font-size: rem($fs-secondary-text--large);
-        margin-bottom: rem(20px);
-        display: block;
-        line-height: 1.3;
-    }
-
-    &__contact-wrap {
-        display: flex;
-        align-items: center;
-        gap: rem(10px);
-        margin-bottom: rem(10px);
-    }
-
-    &__content-text {
-        color: $fc-primary--white;
-        font-size: rem($fs-secondary-text--small);
-        display: inline-block;
-        margin-bottom: rem(2px);
-    }
-
-    &__social-wrap {
-        margin-top: rem(20px);
-        display: flex;
-        align-items: center;
-        gap: rem(15px);
-        @include mq(large) {
-            margin-top: rem(30px);
-        }
-    }
-
-    &__copyright {
-        margin-top: rem(30px);
-        border-top: 1px solid $brc-primary--white;
-        @include mq(large) {
-            margin-top: rem(50px);
-        }
-    }
-
-    &__copyright-text {
-        text-align: center;
-        color: $fc-primary--white;
-        margin-top: rem(30px);
-        font-size: rem($fs-secondary-text--large);
-
-        &--underline {
-            &:hover {
-                text-decoration: underline;
-            }
-        }
-    }
+  }
 }
-
-// Updated

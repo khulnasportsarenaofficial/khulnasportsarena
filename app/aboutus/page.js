@@ -1,18 +1,14 @@
-import React from 'react'
-import Turfs from '@/components/Turfs'
-import Link from 'next/link'
+import React from "react";
+import Turfs from "@/components/Turfs";
+import WhyPlay from "@/components/WhyPlay";
 
 const Aboutus = () => {
   return (
-    <>
-      <Turfs/>
-      <div className='button-wrap'>
-        <Link href='/booking'>
-          <span className='secondary-button'>Book Now</span>
-        </Link>
-      </div>
-    </>
-  )
-}
+    <main className="ksa-home">
+      <Turfs />
+      <WhyPlay />
+    </main>
+  );
+};
 
-export default Aboutus
+export default Aboutus;
