@@ -116,12 +116,12 @@ const Footer = () => {
           <p className="footer__copyright-text">
             © 2026 Khulna Sports Arena. All rights reserved. Made by{" "}
             <Link
-              href="https://www.amdadislam.me/"
+              href="https://www.linkedin.com/in/minhazul-abedin-siam-08286012a/"
               target="_blank"
               rel="noopener noreferrer"
               className="footer__copyright-link"
             >
-              MD Amdad Islam
+              Minhazul Abedin
             </Link>
           </p>
         </div>
