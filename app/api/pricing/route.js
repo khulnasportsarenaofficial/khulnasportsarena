@@ -3,6 +3,7 @@
 import { NextResponse } from "next/server";
 import { connectDB } from "@/lib/mongodb";
 import Pricing from "@/models/ArenaPricing";
+import { DEFAULT_ARENA_PRICING } from "@/lib/pricing";
 
 export async function GET(request) {
   try {
@@ -28,15 +29,10 @@ export async function GET(request) {
       }
 
       if (!pricing) {
-        // Return default if not found
+        // Return official Khulna Sports Arena default slot chart if not found
         return NextResponse.json({
+          ...DEFAULT_ARENA_PRICING,
           arenaName,
-          defaultPrice: 1500,
-          timeSlots: [],
-          fridayDefaultPrice: null,
-          fridayTimeSlots: [],
-          saturdayDefaultPrice: null,
-          saturdayTimeSlots: [],
         });
       }
       return NextResponse.json(pricing);

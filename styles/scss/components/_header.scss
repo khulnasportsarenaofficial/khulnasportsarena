@@ -52,7 +52,11 @@
         display: flex;
         align-items: center;
         justify-content: flex-end;
-        gap: 1.85rem;
+        gap: 1.35rem;
+      }
+
+      @include mq(extra-large) {
+        gap: 1.75rem;
       }
     }
   }
@@ -117,6 +121,37 @@
     }
   }
 
+  &__mobile-actions {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+
+    @include mq(large) {
+      display: none;
+    }
+  }
+
+  &__mobile-map-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(59, 221, 34, 0.1);
+    border: 1px solid rgba(59, 221, 34, 0.35);
+    color: $ksa-accent;
+    border-radius: 10px;
+    width: 44px;
+    height: 44px;
+    transition: all 0.25s ease;
+
+    &:hover,
+    &:active {
+      background: rgba(59, 221, 34, 0.2);
+      border-color: $ksa-accent;
+      box-shadow: 0 0 14px rgba(59, 221, 34, 0.3);
+      color: #ffffff;
+    }
+  }
+
   &__mobile-toggle {
     display: inline-flex;
     align-items: center;
@@ -133,10 +168,6 @@
     &:hover {
       border-color: $ksa-accent;
       color: $ksa-accent;
-    }
-
-    @include mq(large) {
-      display: none;
     }
   }
 

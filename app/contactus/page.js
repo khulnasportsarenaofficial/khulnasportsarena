@@ -1,7 +1,7 @@
 import React from "react";
 import Link from "next/link";
 import { MapPin, Phone, Mail, Calendar } from "lucide-react";
-import Map from "@/components/Map";
+import Map, { GOOGLE_MAPS_URL } from "@/components/Map";
 
 const Contactus = () => {
   return (
@@ -20,7 +20,14 @@ const Contactus = () => {
                 <MapPin size={26} />
               </div>
               <h3 className="contact__card-title">Our Location</h3>
-              <p className="contact__card-text">Khulna Sports Arena, Khulna</p>
+              <a
+                href={GOOGLE_MAPS_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="contact__card-link"
+              >
+                Khulna Sports Arena, Khulna Zero Point
+              </a>
             </div>
 
             <div className="contact__card">

@@ -5,12 +5,14 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useSession } from "next-auth/react";
-import { Menu as MenuIcon, X, User } from "lucide-react";
+import { Menu as MenuIcon, X, User, MapPin } from "lucide-react";
 import mainLogo from "@/public/images/main-logo.png";
+import { GOOGLE_MAPS_URL } from "@/components/Map";
 
 const NAV_LINKS = [
   { label: "Home", href: "/" },
   { label: "Book Now", href: "/booking" },
+  { label: "Availability", href: "/availability" },
   { label: "Facilities", href: "/facilities" },
   { label: "Gallery", href: "/gallery" },
   { label: "About Us", href: "/aboutus" },
@@ -82,15 +84,28 @@ const Header = () => {
             )}
           </nav>
 
-          <button
-            type="button"
-            className="header__mobile-toggle"
-            onClick={toggleMenu}
-            aria-label={isMenuOpen ? "Close navigation menu" : "Open navigation menu"}
-            aria-expanded={isMenuOpen}
-          >
-            {isMenuOpen ? <X size={26} /> : <MenuIcon size={26} />}
-          </button>
+          <div className="header__mobile-actions">
+            <a
+              href={GOOGLE_MAPS_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="header__mobile-map-btn"
+              aria-label="Open Khulna Sports Arena on Google Maps"
+              title="Open location on Google Maps"
+            >
+              <MapPin size={22} />
+            </a>
+
+            <button
+              type="button"
+              className="header__mobile-toggle"
+              onClick={toggleMenu}
+              aria-label={isMenuOpen ? "Close navigation menu" : "Open navigation menu"}
+              aria-expanded={isMenuOpen}
+            >
+              {isMenuOpen ? <X size={26} /> : <MenuIcon size={26} />}
+            </button>
+          </div>
         </div>
       </div>
 

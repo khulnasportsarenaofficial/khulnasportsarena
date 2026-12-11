@@ -22,7 +22,7 @@ import bkashLogo from "@/public/images/bkash-logo.webp";
 import { useSession } from "next-auth/react";
 import toast from "react-hot-toast";
 import Swal from "sweetalert2";
-import { calculateSlotPrice } from "@/lib/pricing";
+import { calculateSlotPrice, TIME_SLOTS } from "@/lib/pricing";
 
 const getDurationMins = (slot) => {
   if (!slot) return 60;
@@ -124,14 +124,32 @@ const BookingContent = () => {
     cashAmount: "",
   });
 
-  // Pre-fill date from Hero Quick Search Bar (?date=YYYY-MM-DD) or default to today
+  // Pre-fill date & optional slot from Hero Quick Search Bar (?date=YYYY-MM-DD) or Availability page (?date=...&slot=...)
   useEffect(() => {
     const dateParam = searchParams.get("date");
+    const slotParam = searchParams.get("slot");
     const todayStr = getTodayDhakaStr();
-    if (dateParam && /^\d{4}-\d{2}-\d{2}$/.test(dateParam) && dateParam >= todayStr) {
-      setFormData((prev) => ({ ...prev, bookingDate: dateParam, timeSlot: "" }));
+    const validSlot =
+      slotParam && TIME_SLOTS.includes(slotParam) ? slotParam : "";
+
+    if (
+      dateParam &&
+      /^\d{4}-\d{2}-\d{2}$/.test(dateParam) &&
+      dateParam >= todayStr
+    ) {
+      setFormData((prev) => ({
+        ...prev,
+        bookingDate: dateParam,
+        timeSlot: validSlot,
+      }));
     } else if (!formData.bookingDate) {
-      setFormData((prev) => ({ ...prev, bookingDate: todayStr }));
+      setFormData((prev) => ({
+        ...prev,
+        bookingDate: todayStr,
+        ...(validSlot ? { timeSlot: validSlot } : {}),
+      }));
+    } else if (validSlot) {
+      setFormData((prev) => ({ ...prev, timeSlot: validSlot }));
     }
   }, [searchParams]);
 
@@ -351,7 +369,16 @@ const BookingContent = () => {
       const data = await res.json();
 
       if (res.ok) {
-        setSlots(data.slots || []);
+        const fetchedSlots = data.slots || [];
+        setSlots(fetchedSlots);
+        setFormData((prev) => {
+          if (!prev.timeSlot) return prev;
+          const matched = fetchedSlots.find((s) => s.slot === prev.timeSlot);
+          if (matched && matched.status !== "available") {
+            return { ...prev, timeSlot: "" };
+          }
+          return prev;
+        });
       }
     } catch (err) {
       console.error("Error fetching slots:", err);

@@ -1,0 +1,755 @@
+// =============================================================================
+// Khulna Sports Arena — Live Slot Availability Page
+// Inspired by gameon.bd/availability, tailored to KSA Dark Obsidian + Turf Green
+// =============================================================================
+
+.availability {
+  @include ksa-dark-canvas;
+  min-height: 100vh;
+  padding: 2.5rem 0 5.5rem;
+
+  @include mq(large) {
+    padding: 3.5rem 0 6.5rem;
+  }
+
+  &__header {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 2rem;
+
+    @include mq(medium) {
+      flex-direction: row;
+      align-items: flex-end;
+    }
+  }
+
+  &__title {
+    font-family: $ksa-font;
+    font-size: 2rem;
+    font-weight: 800;
+    color: #ffffff;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+
+    @include mq(large) {
+      font-size: 2.65rem;
+    }
+  }
+
+  &__subtitle {
+    margin-top: 0.45rem;
+    font-size: 0.96rem;
+    color: $ksa-text-secondary;
+  }
+
+  &__live-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0.5rem 1rem;
+    border-radius: 999px;
+    background: rgba(59, 221, 34, 0.1);
+    border: 1px solid rgba(59, 221, 34, 0.3);
+    color: $ksa-accent;
+    font-size: 0.82rem;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  &__live-icon {
+    animation: ksaLivePulse 2s ease-in-out infinite;
+  }
+
+  // ---------------------------------------------------------------------------
+  // 3-Step Control Card
+  // ---------------------------------------------------------------------------
+  &__control-card {
+    @include ksa-glass-card;
+    border-radius: 20px;
+    padding: 1.5rem;
+    margin-bottom: 1.75rem;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+
+    @include mq(medium) {
+      padding: 1.85rem 2rem;
+    }
+
+    @include mq(large) {
+      grid-template-columns: 1.15fr 1fr 1.65fr;
+      gap: 2rem;
+      align-items: start;
+    }
+  }
+
+  &__step {
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+  }
+
+  &__step-header {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+  }
+
+  &__step-badge {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: $ksa-gradient-main;
+    color: #000814;
+    font-size: 0.8rem;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 0 12px rgba(59, 221, 34, 0.4);
+    flex-shrink: 0;
+  }
+
+  &__step-title {
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: $ksa-accent;
+    text-transform: uppercase;
+  }
+
+  &__field-icon {
+    color: $ksa-accent;
+    flex-shrink: 0;
+  }
+
+  // Step 1 Static Location Field
+  &__static-field {
+    height: 50px;
+    padding: 0 1rem;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  &__static-text {
+    display: flex;
+    align-items: baseline;
+    gap: 0.55rem;
+    min-width: 0;
+    overflow: hidden;
+  }
+
+  &__static-main {
+    font-size: 0.96rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: #ffffff;
+    white-space: nowrap;
+  }
+
+  &__static-sub {
+    font-size: 0.78rem;
+    color: $ksa-text-muted;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  // Step 2 Sport Card
+  &__sport-grid {
+    display: flex;
+    gap: 0.75rem;
+  }
+
+  &__sport-card {
+    flex: 1;
+    height: 50px;
+    padding: 0 1rem;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    color: #ffffff;
+    font-size: 0.92rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    transition: all 0.25s ease;
+
+    &--active {
+      background: rgba(59, 221, 34, 0.12);
+      border-color: $ksa-accent;
+      color: #ffffff;
+      box-shadow: 0 0 16px rgba(59, 221, 34, 0.22);
+    }
+  }
+
+  // Step 3 Date + Refresh
+  &__date-row {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+
+    @include mq(small) {
+      flex-direction: row;
+      align-items: stretch;
+    }
+  }
+
+  &__date-input-wrap {
+    position: relative;
+    flex: 1;
+    display: flex;
+    align-items: center;
+  }
+
+  &__date-icon {
+    position: absolute;
+    left: 14px;
+    color: $ksa-accent;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  &__date-input {
+    width: 100%;
+    height: 50px;
+    padding: 0 0.95rem 0 2.75rem;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    color: #ffffff;
+    font-family: $ksa-font;
+    font-size: 0.95rem;
+    font-weight: 500;
+    color-scheme: dark;
+    cursor: pointer;
+    transition: border-color 0.25s ease, box-shadow 0.25s ease;
+
+    &:focus {
+      outline: none;
+      border-color: $ksa-accent;
+      box-shadow: 0 0 0 3px rgba(59, 221, 34, 0.16);
+    }
+  }
+
+  &__refresh-btn {
+    @include ksa-btn-primary;
+    height: 50px;
+    padding: 0 1.35rem;
+    border-radius: 12px;
+    font-size: 0.94rem;
+    flex-shrink: 0;
+  }
+
+  &__spin {
+    animation: ksaSpin 0.85s linear infinite;
+  }
+
+  &__date-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  &__auto-refresh {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.82rem;
+    color: $ksa-text-secondary;
+    cursor: pointer;
+    user-select: none;
+
+    input[type='checkbox'] {
+      width: 15px;
+      height: 15px;
+      accent-color: $ksa-accent;
+      cursor: pointer;
+    }
+
+    &:hover {
+      color: #ffffff;
+    }
+  }
+
+  &__quick-dates {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+  }
+
+  &__quick-pill {
+    padding: 0.25rem 0.7rem;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    color: $ksa-text-secondary;
+    font-family: $ksa-font;
+    font-size: 0.76rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+
+    &:hover {
+      border-color: rgba(59, 221, 34, 0.45);
+      color: #ffffff;
+    }
+
+    &--active {
+      background: rgba(59, 221, 34, 0.15);
+      border-color: $ksa-accent;
+      color: $ksa-accent;
+    }
+  }
+
+  // ---------------------------------------------------------------------------
+  // Status Legend & Summary Bar
+  // ---------------------------------------------------------------------------
+  &__legend-bar {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.9rem;
+    margin-bottom: 1.25rem;
+
+    @include mq(large) {
+      flex-direction: row;
+      align-items: center;
+    }
+  }
+
+  &__legend {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1.15rem;
+  }
+
+  &__legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.86rem;
+    font-weight: 500;
+    color: #e2e8f0;
+  }
+
+  &__swatch {
+    width: 13px;
+    height: 13px;
+    border-radius: 4px;
+    display: inline-block;
+
+    &--available {
+      background: $ksa-accent;
+      box-shadow: 0 0 8px rgba(59, 221, 34, 0.45);
+    }
+
+    &--booked {
+      background: #ef4444;
+    }
+
+    &--pending {
+      background: #f59e0b;
+    }
+
+    &--unavailable {
+      background: #cbd5e1;
+    }
+  }
+
+  &__summary-badges {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+  }
+
+  &__summary-date {
+    padding: 0.35rem 0.85rem;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: $ksa-text-secondary;
+    font-size: 0.8rem;
+    font-weight: 500;
+  }
+
+  &__summary-count {
+    padding: 0.35rem 0.85rem;
+    border-radius: 999px;
+    background: rgba(59, 221, 34, 0.1);
+    border: 1px solid rgba(59, 221, 34, 0.28);
+    color: #d9f99d;
+    font-size: 0.8rem;
+    font-weight: 500;
+
+    strong {
+      color: $ksa-accent;
+      font-weight: 700;
+    }
+  }
+
+  // ---------------------------------------------------------------------------
+  // Availability Table Card
+  // ---------------------------------------------------------------------------
+  &__table-card {
+    @include ksa-glass-card;
+    border-radius: 20px;
+    overflow: hidden;
+  }
+
+  &__table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+
+    thead {
+      background: rgba(59, 221, 34, 0.06);
+      border-bottom: 1px solid $ksa-glass-border;
+
+      th {
+        padding: 1.15rem 1.5rem;
+        font-size: 0.84rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: $ksa-accent;
+
+        &:last-child {
+          text-align: right;
+        }
+      }
+    }
+
+    tbody tr {
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      transition: background 0.2s ease;
+
+      &:nth-child(even) {
+        background: rgba(255, 255, 255, 0.018);
+      }
+
+      &:last-child {
+        border-bottom: none;
+      }
+
+      &:hover:not(.availability__state-row):not(.availability__group-row) {
+        background: rgba(59, 221, 34, 0.05);
+      }
+    }
+
+    tbody td {
+      padding: 1.1rem 1.5rem;
+      vertical-align: middle;
+
+      &:last-child {
+        text-align: right;
+      }
+    }
+  }
+
+  // Day & Night Section Divider Rows
+  &__group-row {
+    td {
+      padding: 0.72rem 1.5rem !important;
+      text-align: left !important;
+    }
+
+    &--day {
+      background: linear-gradient(
+        90deg,
+        rgba(59, 221, 34, 0.16) 0%,
+        rgba(25, 184, 46, 0.06) 100%
+      ) !important;
+      border-top: 1px solid rgba(59, 221, 34, 0.28);
+      border-bottom: 1px solid rgba(59, 221, 34, 0.25) !important;
+
+      .availability__group-title {
+        color: $ksa-accent;
+      }
+    }
+
+    &--night {
+      background: linear-gradient(
+        90deg,
+        rgba(56, 189, 248, 0.14) 0%,
+        rgba(14, 116, 144, 0.06) 100%
+      ) !important;
+      border-top: 1px solid rgba(56, 189, 248, 0.28);
+      border-bottom: 1px solid rgba(56, 189, 248, 0.24) !important;
+
+      .availability__group-title {
+        color: #7dd3fc;
+      }
+    }
+  }
+
+  &__group-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.5rem 1rem;
+  }
+
+  &__group-title {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    font-size: 0.84rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  &__group-rate {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #cbd5e1;
+  }
+
+  &__cell-time {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    font-size: 0.98rem;
+    font-weight: 700;
+    color: #ffffff;
+    white-space: nowrap;
+  }
+
+  &__time-icon {
+    color: $ksa-accent;
+    opacity: 0.85;
+    flex-shrink: 0;
+  }
+
+  &__cell-price {
+    font-size: 1.02rem;
+    font-weight: 800;
+    color: #ffffff;
+    white-space: nowrap;
+  }
+
+  // Status Pills
+  &__badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.35rem 0.9rem;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    white-space: nowrap;
+
+    &--available {
+      background: rgba(59, 221, 34, 0.15);
+      border: 1px solid rgba(59, 221, 34, 0.42);
+      color: #86efac;
+    }
+
+    &--booked {
+      background: rgba(239, 68, 68, 0.16);
+      border: 1px solid rgba(239, 68, 68, 0.42);
+      color: #fca5a5;
+    }
+
+    &--pending {
+      background: rgba(245, 158, 11, 0.16);
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      color: #fcd34d;
+    }
+
+    &--unavailable {
+      background: rgba(203, 213, 225, 0.14);
+      border: 1px solid rgba(203, 213, 225, 0.3);
+      color: #cbd5e1;
+    }
+  }
+
+  // Action Column
+  &__book-btn {
+    @include ksa-btn-primary;
+    padding: 0.55rem 1.15rem;
+    font-size: 0.86rem;
+    border-radius: 9px;
+    box-shadow: 0 4px 14px rgba(59, 221, 34, 0.25);
+  }
+
+  &__unavailable-text {
+    font-size: 0.88rem;
+    font-weight: 500;
+    color: $ksa-text-muted;
+  }
+
+  // Row dim for past/unavailable slots
+  &__row--unavailable {
+    .availability__cell-time,
+    .availability__cell-price {
+      color: rgba(255, 255, 255, 0.55);
+    }
+
+    .availability__time-icon {
+      color: $ksa-text-muted;
+    }
+  }
+
+  // Empty / Loading / Error states
+  &__empty-state {
+    padding: 3rem 1.25rem;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.85rem;
+    color: $ksa-text-secondary;
+    font-size: 0.96rem;
+
+    svg {
+      color: $ksa-accent;
+    }
+
+    &--error {
+      color: #fca5a5;
+    }
+  }
+
+  &__retry-btn {
+    @include ksa-btn-secondary;
+    padding: 0.55rem 1.25rem;
+    font-size: 0.86rem;
+  }
+
+  // ---------------------------------------------------------------------------
+  // Mobile Card Layout (< 640px) — Zero clipping or horizontal overflow
+  // ---------------------------------------------------------------------------
+  @media (max-width: 639px) {
+    &__table-card {
+      background: transparent;
+      border: none;
+      box-shadow: none;
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+      overflow: visible;
+    }
+
+    &__table {
+      display: block;
+
+      thead {
+        display: none;
+      }
+
+      tbody {
+        display: flex;
+        flex-direction: column;
+        gap: 0.85rem;
+      }
+
+      tbody tr:not(.availability__state-row):not(.availability__group-row) {
+        @include ksa-glass-card;
+        border-radius: 14px;
+        padding: 1rem 1.1rem;
+        display: grid;
+        grid-template-columns: 1fr auto;
+        grid-template-areas:
+          'time status'
+          'price action';
+        align-items: center;
+        gap: 0.75rem 0.65rem;
+      }
+
+      tbody tr.availability__group-row {
+        display: block;
+        border-radius: 12px;
+        overflow: hidden;
+        margin-top: 0.35rem;
+
+        td {
+          display: block;
+          padding: 0.7rem 1rem !important;
+        }
+      }
+
+      tbody tr.availability__state-row {
+        @include ksa-glass-card;
+        display: block;
+        border-radius: 16px;
+
+        td {
+          display: block;
+          padding: 0;
+          text-align: center;
+        }
+      }
+
+      tbody td {
+        padding: 0;
+
+        &:last-child {
+          text-align: right;
+        }
+      }
+    }
+
+    &__cell-time {
+      grid-area: time;
+      font-size: 0.92rem;
+    }
+
+    &__cell-status {
+      grid-area: status;
+      text-align: right;
+    }
+
+    &__cell-price {
+      grid-area: price;
+      font-size: 1.05rem;
+      color: $ksa-accent;
+    }
+
+    &__cell-action {
+      grid-area: action;
+    }
+
+    &__book-btn {
+      padding: 0.5rem 0.95rem;
+      font-size: 0.84rem;
+    }
+  }
+}
+
+@keyframes ksaSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes ksaLivePulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}

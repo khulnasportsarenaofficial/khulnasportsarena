@@ -70,9 +70,16 @@ export async function GET(request) {
       date: b.bookingDate
     })));
 
-    const bookedSlots = new Set(bookings.map(b => b.timeSlot));
+    const bookedSlotStatusMap = new Map();
+    for (const b of bookings) {
+      // Confirmed takes precedence over pending if both ever exist
+      const existing = bookedSlotStatusMap.get(b.timeSlot);
+      if (existing !== "confirmed") {
+        bookedSlotStatusMap.set(b.timeSlot, b.status);
+      }
+    }
 
-    console.log("Booked slots set:", Array.from(bookedSlots));
+    console.log("Booked slots set:", Array.from(bookedSlotStatusMap.keys()));
 
     // Get current date string in Bangladesh timezone (Asia/Dhaka) as YYYY-MM-DD
     const dhakaTodayStr = new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Dhaka" });
@@ -86,11 +93,12 @@ export async function GET(request) {
 
     const slots = TIME_SLOTS.map(slot => {
       let status = "available";
+      const bookingStatus = bookedSlotStatusMap.get(slot) || null;
 
-      // Check if slot is already booked
-      if (bookedSlots.has(slot)) {
+      // Check if slot is already booked or pending
+      if (bookingStatus) {
         status = "booked";
-        console.log(`Slot ${slot} marked as BOOKED`);
+        console.log(`Slot ${slot} marked as ${bookingStatus.toUpperCase()}`);
       } else if (isPastDate) {
         status = "past";
       } else if (isToday) {
@@ -106,7 +114,7 @@ export async function GET(request) {
         }
       }
 
-      return { slot, status };
+      return { slot, status, bookingStatus };
     });
 
     console.log("Final slots response:", {
