@@ -104,8 +104,8 @@
     gap: 7px;
     padding: 0.5rem 1rem;
     border-radius: 999px;
-    background: rgba(59, 221, 34, 0.12);
-    border: 1px solid rgba(59, 221, 34, 0.35);
+    background: rgba(245, 197, 66, 0.12);
+    border: 1px solid rgba(245, 197, 66, 0.35);
     color: $ksa-accent;
     font-size: 0.9rem;
     font-weight: 600;
@@ -117,7 +117,7 @@
       background: $ksa-gradient-main;
       color: #000814;
       border-color: transparent;
-      box-shadow: 0 0 16px rgba(59, 221, 34, 0.35);
+      box-shadow: 0 0 16px rgba(245, 197, 66, 0.35);
     }
   }
 
@@ -135,8 +135,8 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    background: rgba(59, 221, 34, 0.1);
-    border: 1px solid rgba(59, 221, 34, 0.35);
+    background: rgba(245, 197, 66, 0.1);
+    border: 1px solid rgba(245, 197, 66, 0.35);
     color: $ksa-accent;
     border-radius: 10px;
     width: 44px;
@@ -145,9 +145,9 @@
 
     &:hover,
     &:active {
-      background: rgba(59, 221, 34, 0.2);
+      background: rgba(245, 197, 66, 0.2);
       border-color: $ksa-accent;
-      box-shadow: 0 0 14px rgba(59, 221, 34, 0.3);
+      box-shadow: 0 0 14px rgba(245, 197, 66, 0.3);
       color: #ffffff;
     }
   }

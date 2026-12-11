@@ -51,8 +51,8 @@
     gap: 8px;
     padding: 0.5rem 1rem;
     border-radius: 999px;
-    background: rgba(59, 221, 34, 0.1);
-    border: 1px solid rgba(59, 221, 34, 0.3);
+    background: rgba(245, 197, 66, 0.1);
+    border: 1px solid rgba(245, 197, 66, 0.3);
     color: $ksa-accent;
     font-size: 0.82rem;
     font-weight: 600;
@@ -109,7 +109,7 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    box-shadow: 0 0 12px rgba(59, 221, 34, 0.4);
+    box-shadow: 0 0 12px rgba(245, 197, 66, 0.4);
     flex-shrink: 0;
   }
 
@@ -186,10 +186,10 @@
     transition: all 0.25s ease;
 
     &--active {
-      background: rgba(59, 221, 34, 0.12);
+      background: rgba(245, 197, 66, 0.12);
       border-color: $ksa-accent;
       color: #ffffff;
-      box-shadow: 0 0 16px rgba(59, 221, 34, 0.22);
+      box-shadow: 0 0 16px rgba(245, 197, 66, 0.22);
     }
   }
 
@@ -238,7 +238,7 @@
     &:focus {
       outline: none;
       border-color: $ksa-accent;
-      box-shadow: 0 0 0 3px rgba(59, 221, 34, 0.16);
+      box-shadow: 0 0 0 3px rgba(245, 197, 66, 0.16);
     }
   }
 
@@ -303,12 +303,12 @@
     transition: all 0.2s ease;
 
     &:hover {
-      border-color: rgba(59, 221, 34, 0.45);
+      border-color: rgba(245, 197, 66, 0.45);
       color: #ffffff;
     }
 
     &--active {
-      background: rgba(59, 221, 34, 0.15);
+      background: rgba(245, 197, 66, 0.15);
       border-color: $ksa-accent;
       color: $ksa-accent;
     }
@@ -355,7 +355,7 @@
 
     &--available {
       background: $ksa-accent;
-      box-shadow: 0 0 8px rgba(59, 221, 34, 0.45);
+      box-shadow: 0 0 8px rgba(245, 197, 66, 0.45);
     }
 
     &--booked {
@@ -363,7 +363,7 @@
     }
 
     &--pending {
-      background: #f59e0b;
+      background: #38bdf8;
     }
 
     &--unavailable {
@@ -391,9 +391,9 @@
   &__summary-count {
     padding: 0.35rem 0.85rem;
     border-radius: 999px;
-    background: rgba(59, 221, 34, 0.1);
-    border: 1px solid rgba(59, 221, 34, 0.28);
-    color: #d9f99d;
+    background: rgba(245, 197, 66, 0.1);
+    border: 1px solid rgba(245, 197, 66, 0.28);
+    color: #FEF08A;
     font-size: 0.8rem;
     font-weight: 500;
 
@@ -418,7 +418,7 @@
     text-align: left;
 
     thead {
-      background: rgba(59, 221, 34, 0.06);
+      background: rgba(245, 197, 66, 0.06);
       border-bottom: 1px solid $ksa-glass-border;
 
       th {
@@ -448,7 +448,7 @@
       }
 
       &:hover:not(.availability__state-row):not(.availability__group-row) {
-        background: rgba(59, 221, 34, 0.05);
+        background: rgba(245, 197, 66, 0.05);
       }
     }
 
@@ -472,11 +472,11 @@
     &--day {
       background: linear-gradient(
         90deg,
-        rgba(59, 221, 34, 0.16) 0%,
-        rgba(25, 184, 46, 0.06) 100%
+        rgba(245, 197, 66, 0.16) 0%,
+        rgba(212, 155, 26, 0.06) 100%
       ) !important;
-      border-top: 1px solid rgba(59, 221, 34, 0.28);
-      border-bottom: 1px solid rgba(59, 221, 34, 0.25) !important;
+      border-top: 1px solid rgba(245, 197, 66, 0.28);
+      border-bottom: 1px solid rgba(245, 197, 66, 0.25) !important;
 
       .availability__group-title {
         color: $ksa-accent;
@@ -558,9 +558,9 @@
     white-space: nowrap;
 
     &--available {
-      background: rgba(59, 221, 34, 0.15);
-      border: 1px solid rgba(59, 221, 34, 0.42);
-      color: #86efac;
+      background: rgba(245, 197, 66, 0.15);
+      border: 1px solid rgba(245, 197, 66, 0.42);
+      color: #FDE047;
     }
 
     &--booked {
@@ -570,9 +570,9 @@
     }
 
     &--pending {
-      background: rgba(245, 158, 11, 0.16);
-      border: 1px solid rgba(245, 158, 11, 0.45);
-      color: #fcd34d;
+      background: rgba(56, 189, 248, 0.16);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      color: #7dd3fc;
     }
 
     &--unavailable {
@@ -588,7 +588,7 @@
     padding: 0.55rem 1.15rem;
     font-size: 0.86rem;
     border-radius: 9px;
-    box-shadow: 0 4px 14px rgba(59, 221, 34, 0.25);
+    box-shadow: 0 4px 14px rgba(245, 197, 66, 0.25);
   }
 
   &__unavailable-text {

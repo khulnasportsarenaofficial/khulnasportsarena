@@ -1,24 +1,24 @@
 // -----------------------------------------------------------------------------
 // Khulna Sports Arena — Frontend Redesign Tokens & Mixins
-// Matches KSA Logo Palette: Deep Dark Navy/Obsidian + Vibrant Turf Green + Silver
+// Matches KSA Brand Palette: Deep Dark Navy/Obsidian + Championship Gold + Silver
 // Strictly scoped to public frontend pages/components (Admin Dashboard untouched)
 // -----------------------------------------------------------------------------
 
 $ksa-font: 'Outfit', 'ProximaNova', -apple-system, BlinkMacSystemFont, sans-serif;
 
-// Core KSA Logo Colors
+// Core KSA Colors (Championship Gold)
 $ksa-bg-dark: #000814;
 $ksa-bg-deep: #010e17;
 $ksa-bg-navy: #01161e;
 $ksa-surface: rgba(10, 19, 30, 0.92);
 $ksa-surface-light: rgba(16, 30, 44, 0.88);
-$ksa-accent: #3BDD22;
-$ksa-accent-dark: #19b82e;
-$ksa-accent-glow: rgba(59, 221, 34, 0.35);
-$ksa-accent-soft: rgba(59, 221, 34, 0.12);
-$ksa-gradient-main: linear-gradient(135deg, #3BDD22 0%, #19b82e 100%);
+$ksa-accent: #F5C542;
+$ksa-accent-dark: #D49B1A;
+$ksa-accent-glow: rgba(245, 197, 66, 0.35);
+$ksa-accent-soft: rgba(245, 197, 66, 0.12);
+$ksa-gradient-main: linear-gradient(135deg, #FDE047 0%, #F5C542 45%, #D49B1A 100%);
 $ksa-gradient-text: linear-gradient(to right, #ffffff, #cbd5e1);
-$ksa-glass-border: rgba(59, 221, 34, 0.2);
+$ksa-glass-border: rgba(245, 197, 66, 0.22);
 $ksa-glass-border-subtle: rgba(255, 255, 255, 0.1);
 $ksa-text-primary: #ffffff;
 $ksa-text-secondary: #a8b3c2;
@@ -28,8 +28,8 @@ $ksa-text-muted: #7a8899;
   font-family: $ksa-font;
   background-color: $ksa-bg-dark;
   background-image:
-    radial-gradient(circle at 10% 18%, rgba(59, 221, 34, 0.08) 0%, transparent 40%),
-    radial-gradient(circle at 90% 82%, rgba(25, 184, 46, 0.07) 0%, transparent 45%),
+    radial-gradient(circle at 10% 18%, rgba(245, 197, 66, 0.08) 0%, transparent 40%),
+    radial-gradient(circle at 90% 82%, rgba(212, 155, 26, 0.07) 0%, transparent 45%),
     linear-gradient(180deg, $ksa-bg-dark 0%, $ksa-bg-deep 50%, $ksa-bg-dark 100%);
   color: $ksa-text-primary;
   position: relative;
@@ -88,14 +88,14 @@ $ksa-text-muted: #7a8899;
   border-radius: 10px;
   border: none;
   cursor: pointer;
-  box-shadow: 0 4px 16px rgba(59, 221, 34, 0.3);
+  box-shadow: 0 4px 16px rgba(245, 197, 66, 0.3);
   transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
   text-decoration: none;
   white-space: nowrap;
 
   &:hover:not(:disabled) {
     transform: translateY(-2px);
-    box-shadow: 0 8px 24px rgba(59, 221, 34, 0.45);
+    box-shadow: 0 8px 24px rgba(245, 197, 66, 0.45);
     filter: brightness(1.06);
   }
 
@@ -126,7 +126,7 @@ $ksa-text-muted: #7a8899;
 
   &:hover:not(:disabled) {
     background: rgba(255, 255, 255, 0.14);
-    border-color: rgba(59, 221, 34, 0.45);
+    border-color: rgba(245, 197, 66, 0.45);
     color: #ffffff;
     transform: translateY(-2px);
   }

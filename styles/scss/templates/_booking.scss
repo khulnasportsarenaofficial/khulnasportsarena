@@ -48,8 +48,8 @@
     gap: 8px;
     padding: 0.65rem 1.2rem;
     border-radius: 999px;
-    background: rgba(59, 221, 34, 0.12);
-    border: 1px solid rgba(59, 221, 34, 0.35);
+    background: rgba(245, 197, 66, 0.12);
+    border: 1px solid rgba(245, 197, 66, 0.35);
     color: $ksa-accent;
     font-size: 0.88rem;
     font-weight: 600;
@@ -78,7 +78,7 @@
         background: $ksa-gradient-main;
         color: #000814;
         border-color: transparent;
-        box-shadow: 0 0 18px rgba(59, 221, 34, 0.45);
+        box-shadow: 0 0 18px rgba(245, 197, 66, 0.45);
       }
 
       .booking__step-label {
@@ -147,8 +147,8 @@
     width: 42px;
     height: 42px;
     border-radius: 50%;
-    background: rgba(59, 221, 34, 0.15);
-    border: 1px solid rgba(59, 221, 34, 0.35);
+    background: rgba(245, 197, 66, 0.15);
+    border: 1px solid rgba(245, 197, 66, 0.35);
     color: $ksa-accent;
     display: inline-flex;
     align-items: center;
@@ -252,7 +252,7 @@
     display: inline-block;
 
     &--available {
-      background: rgba(59, 221, 34, 0.25);
+      background: rgba(245, 197, 66, 0.25);
       border: 1.5px solid $ksa-accent;
     }
 
@@ -305,11 +305,11 @@
     transition: all 0.25s ease;
 
     &--available {
-      border-color: rgba(59, 221, 34, 0.45);
-      background: rgba(59, 221, 34, 0.05);
+      border-color: rgba(245, 197, 66, 0.45);
+      background: rgba(245, 197, 66, 0.05);
 
       &:hover {
-        background: rgba(59, 221, 34, 0.18);
+        background: rgba(245, 197, 66, 0.18);
         border-color: $ksa-accent;
         transform: translateY(-2px);
       }
@@ -319,7 +319,7 @@
       background: $ksa-gradient-main !important;
       border-color: transparent !important;
       color: #000814 !important;
-      box-shadow: 0 0 22px rgba(59, 221, 34, 0.48);
+      box-shadow: 0 0 22px rgba(245, 197, 66, 0.48);
       transform: translateY(-2px);
 
       .booking__slot-time,
@@ -420,7 +420,7 @@
     &:focus {
       outline: none;
       border-color: $ksa-accent;
-      box-shadow: 0 0 0 3px rgba(59, 221, 34, 0.16);
+      box-shadow: 0 0 0 3px rgba(245, 197, 66, 0.16);
     }
 
     &:disabled {
@@ -449,8 +449,8 @@
   &__special-discount {
     padding: 1rem 1.2rem;
     border-radius: 10px;
-    background: rgba(59, 221, 34, 0.12);
-    border: 1px solid rgba(59, 221, 34, 0.4);
+    background: rgba(245, 197, 66, 0.12);
+    border: 1px solid rgba(245, 197, 66, 0.4);
     color: $ksa-accent;
   }
 
@@ -465,7 +465,7 @@
   &__special-discount-text {
     margin-top: 0.35rem;
     font-size: 0.88rem;
-    color: #d9f99d;
+    color: #FEF08A;
   }
 
   &__coupon-row {
@@ -495,9 +495,9 @@
     margin-top: 0.65rem;
     padding: 0.75rem 1rem;
     border-radius: 8px;
-    background: rgba(59, 221, 34, 0.12);
-    border: 1px solid rgba(59, 221, 34, 0.35);
-    color: #bbf7d0;
+    background: rgba(245, 197, 66, 0.12);
+    border: 1px solid rgba(245, 197, 66, 0.35);
+    color: #FEF08A;
     font-size: 0.86rem;
   }
 
@@ -560,11 +560,11 @@
     transition: all 0.25s ease;
 
     &:hover {
-      border-color: rgba(59, 221, 34, 0.45);
+      border-color: rgba(245, 197, 66, 0.45);
     }
 
     &--active {
-      background: rgba(59, 221, 34, 0.08);
+      background: rgba(245, 197, 66, 0.08);
       border-color: $ksa-accent;
     }
   }
@@ -697,8 +697,8 @@
     margin-top: 0.35rem;
     padding: 0.6rem 0.75rem;
     border-radius: 8px;
-    background: rgba(59, 221, 34, 0.12);
-    border: 1px solid rgba(59, 221, 34, 0.3);
+    background: rgba(245, 197, 66, 0.12);
+    border: 1px solid rgba(245, 197, 66, 0.3);
     display: flex;
     justify-content: space-between;
     font-size: 0.82rem;
@@ -708,8 +708,8 @@
   &__summary-amount-wrap {
     padding: 1.1rem 1.2rem;
     border-radius: 12px;
-    background: rgba(59, 221, 34, 0.1);
-    border: 1px solid rgba(59, 221, 34, 0.32);
+    background: rgba(245, 197, 66, 0.1);
+    border: 1px solid rgba(245, 197, 66, 0.32);
     display: flex;
     justify-content: space-between;
     align-items: center;

@@ -48,7 +48,7 @@
         background: linear-gradient(
           135deg,
           rgba(0, 8, 20, 0.55) 0%,
-          rgba(59, 221, 34, 0.14) 100%
+          rgba(245, 197, 66, 0.14) 100%
         );
         z-index: 1;
       }
@@ -103,7 +103,7 @@
     &:focus {
       outline: none;
       border-color: $ksa-accent;
-      box-shadow: 0 0 0 3px rgba(59, 221, 34, 0.15);
+      box-shadow: 0 0 0 3px rgba(245, 197, 66, 0.15);
     }
   }
 

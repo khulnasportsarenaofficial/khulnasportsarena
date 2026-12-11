@@ -288,8 +288,8 @@ const BookingContent = () => {
     if (status !== "available") {
       toast.error(
         status === "booked"
-          ? "এই স্লটটি ইতিমধ্যে বুক হয়ে গেছে"
-          : "এই স্লটের সময় অতিক্রান্ত হয়ে গেছে"
+          ? "This slot is already booked"
+          : "This slot time has already passed"
       );
       return;
     }
@@ -458,7 +458,7 @@ const BookingContent = () => {
           <p class="sweet-alert-content"><strong>Payment:</strong> ${paymentLabel}</p>
           <p class="sweet-alert-content" style="margin-top: 10px; border-top: 1px solid #eee; padding-top: 10px;">
             <strong>${amountLabel}</strong>
-            <span style="color: #28a745; font-size: 1.2rem; font-weight: bold;">
+            <span style="color: #D49B1A; font-size: 1.2rem; font-weight: bold;">
               ৳${displayAmount.toLocaleString()}
             </span>
           </p>
@@ -486,7 +486,7 @@ const BookingContent = () => {
         ? "Proceed to bKash →"
         : "Yes, Confirm Booking",
       cancelButtonText: "Cancel",
-      confirmButtonColor: isBkashAdvance ? "#e2136e" : "#19b82e",
+      confirmButtonColor: isBkashAdvance ? "#e2136e" : "#D49B1A",
       cancelButtonColor: "#6c757d",
     });
 
@@ -806,11 +806,11 @@ const BookingContent = () => {
                             </>
                           ) : status === "booked" ? (
                             <span className="booking__slot-status booking__slot-status--booked">
-                              স্লট টি খালি নেই
+                              Booked
                             </span>
                           ) : (
                             <span className="booking__slot-status booking__slot-status--past">
-                              সময় অতিক্রান্ত
+                              Time Passed
                             </span>
                           )}
                         </button>
