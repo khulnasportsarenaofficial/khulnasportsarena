@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { MapPin, Phone, Mail, Facebook } from "lucide-react";
 import mainLogo from "@/public/images/main-logo.png";
+import { GOOGLE_MAPS_URL } from "@/components/Map";
 
 const Footer = () => {
   return (
@@ -50,7 +51,14 @@ const Footer = () => {
               <h4 className="footer__venue-name">KHULNA SPORTS ARENA</h4>
               <div className="footer__contact-row">
                 <MapPin size={16} className="footer__contact-icon" />
-                <span>Khulna Sports Arena, Khulna</span>
+                <a
+                  href={GOOGLE_MAPS_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="footer__contact-link"
+                >
+                  Khulna Sports Arena, Khulna Zero Point
+                </a>
               </div>
               <div className="footer__contact-row">
                 <Phone size={16} className="footer__contact-icon" />
@@ -76,6 +84,9 @@ const Footer = () => {
             <nav className="footer__nav-list">
               <Link href="/booking" className="footer__nav-link">
                 Book Now
+              </Link>
+              <Link href="/availability" className="footer__nav-link">
+                Live Availability
               </Link>
               <Link href="/facilities" className="footer__nav-link">
                 Facilities

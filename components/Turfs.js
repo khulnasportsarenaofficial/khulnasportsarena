@@ -15,6 +15,7 @@ import {
 } from "lucide-react";
 import Turf from "@/public/images/turfimage.webp";
 import { TIME_SLOTS, calculateSlotPrice } from "@/lib/pricing";
+import { GOOGLE_MAPS_URL } from "@/components/Map";
 
 const Turfs = () => {
   const [showRates, setShowRates] = useState(false);
@@ -84,7 +85,14 @@ const Turfs = () => {
               <div className="venue-card__meta">
                 <div className="venue-card__meta-row">
                   <MapPin size={16} className="venue-card__meta-icon" />
-                  <span>Khulna Sports Arena, Khulna</span>
+                  <a
+                    href={GOOGLE_MAPS_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="venue-card__meta-link"
+                  >
+                    Khulna Sports Arena, Khulna Zero Point
+                  </a>
                 </div>
                 <div className="venue-card__meta-row">
                   <Phone size={16} className="venue-card__meta-icon" />

@@ -93,15 +93,15 @@
   &:hover {
     transform: translateY(-10px) scale(1.02);
     border-color: $ksa-accent;
-    box-shadow: 0 16px 40px rgba(59, 221, 34, 0.18);
+    box-shadow: 0 16px 40px rgba(245, 197, 66, 0.18);
   }
 
   &__icon {
     width: 64px;
     height: 64px;
     border-radius: 16px;
-    background: rgba(59, 221, 34, 0.1);
-    border: 1px solid rgba(59, 221, 34, 0.25);
+    background: rgba(245, 197, 66, 0.1);
+    border: 1px solid rgba(245, 197, 66, 0.25);
     color: $ksa-accent;
     display: inline-flex;
     align-items: center;
