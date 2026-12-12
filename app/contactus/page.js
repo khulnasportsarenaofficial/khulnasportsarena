@@ -46,10 +46,10 @@ const Contactus = () => {
               </div>
               <h3 className="contact__card-title">Email Address</h3>
               <a
-                href="mailto:khulnasportsarenaofficial@gmail.com"
+                href="mailto:khulnasportsarena@gmail.com"
                 className="contact__card-link"
               >
-                khulnasportsarenaofficial@gmail.com
+                khulnasportsarena@gmail.com
               </a>
             </div>
           </div>

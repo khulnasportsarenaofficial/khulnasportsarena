@@ -1,4 +1,5 @@
 import React from 'react'
+import { GOOGLE_MAPS_URL } from '@/components/Map'
 
 const refundAndCancellation = () => {
   return (
@@ -41,9 +42,9 @@ const refundAndCancellation = () => {
                       Contact for Cancellation <br />
                       To cancel or reschedule, customers must immediately send their Booking Name, Slot Date/Time, and bKash TrxID to:
                       <ul>
-                        <li>Hotline / WhatsApp: <a href="tel: 01356125643">01356125643</a></li>
-                        <li>Email: <a href="mailto: openskysports@gmail.com">openskysports@gmail.com</a></li>
-                        <li>Address: Habiganj</li>
+                        <li>Hotline / WhatsApp: <a href="tel:01355328863">+880 1355-328863</a></li>
+                        <li>Email: <a href="mailto:khulnasportsarena@gmail.com">khulnasportsarena@gmail.com</a></li>
+                        <li>Address: <a href={GOOGLE_MAPS_URL} target="_blank" rel="noopener noreferrer">Khulna Sports Arena, Khulna Zero Point</a></li>
                       </ul>
                     </li>
                   </ol>
