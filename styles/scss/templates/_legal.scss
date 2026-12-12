@@ -54,5 +54,17 @@
       line-height: 1.6;
       font-size: 0.94rem;
     }
+
+    a {
+      color: $ksa-accent;
+      font-weight: 500;
+      text-decoration: none;
+      transition: opacity 0.2s ease;
+
+      &:hover {
+        text-decoration: underline;
+        opacity: 0.9;
+      }
+    }
   }
 }

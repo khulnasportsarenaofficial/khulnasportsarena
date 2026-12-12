@@ -25,9 +25,9 @@ import Swal from "sweetalert2";
 import { calculateSlotPrice, TIME_SLOTS } from "@/lib/pricing";
 
 const getDurationMins = (slot) => {
-  if (!slot) return 60;
+  if (!slot) return 90;
   const parts = slot.split(" to ");
-  if (parts.length !== 2) return 60;
+  if (parts.length !== 2) return 90;
 
   const parseTime = (str) => {
     const match = str.match(/(\d+):(\d+)(am|pm)/i);
@@ -44,7 +44,7 @@ const getDurationMins = (slot) => {
   const startMins = parseTime(parts[0]);
   const endMins = parseTime(parts[1]);
 
-  if (startMins === null || endMins === null) return 60;
+  if (startMins === null || endMins === null) return 90;
 
   let diff = endMins - startMins;
   if (diff <= 0) {
@@ -1236,10 +1236,10 @@ const BookingContent = () => {
                   <div className="booking__summary-help-row">
                     <Mail size={14} />
                     <Link
-                      href="mailto:khulnasportsarenaofficial@gmail.com"
+                      href="mailto:khulnasportsarena@gmail.com"
                       className="booking__summary-help-link"
                     >
-                      khulnasportsarenaofficial@gmail.com
+                      khulnasportsarena@gmail.com
                     </Link>
                   </div>
                 </div>

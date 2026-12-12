@@ -69,10 +69,10 @@ const Footer = () => {
               <div className="footer__contact-row">
                 <Mail size={16} className="footer__contact-icon" />
                 <Link
-                  href="mailto:khulnasportsarenaofficial@gmail.com"
+                  href="mailto:khulnasportsarena@gmail.com"
                   className="footer__contact-link"
                 >
-                  khulnasportsarenaofficial@gmail.com
+                  khulnasportsarena@gmail.com
                 </Link>
               </div>
             </div>
